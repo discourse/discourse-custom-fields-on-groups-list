@@ -26,9 +26,10 @@ export default class TableHeaderRenderer extends Component {
 
   constructor() {
     super(...arguments);
-    this._groupIndexController = getOwnerWithFallback(this).lookup(
-      "controller:group-index"
-    );
+    const owner = getOwnerWithFallback(this);
+    this._groupIndexController =
+      owner.lookup("controller:group/index") ??
+      owner.lookup("controller:group-index");
   }
 
   get order() {
